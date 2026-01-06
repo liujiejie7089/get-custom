@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js_对象-BOM</title>
+   
+</head>
+<body>
+  <img src="img/ty.png" id="h1" height = "300"><br><br>
+
+  <div class="cls" >传智教育</div><br>
+  <div class="cls" >逆刘成河</div><br>
+
+  <input type="checkbox" name = "hobby">电影
+  <input type="checkbox" name = "hobby">旅游
+  <input type="checkbox" name = "hobby">游戏
+</body>
+    <script>
+        //更换文字
+        var arr = document.getElementsByClassName("cls");
+        for(let i=0;i<arr.length;i++){
+            const div = arr[i];
+            div.innerHTML+="<font color = 'red'>very good</font>";
+        }
+        // var arr1 = arr[0];
+        // var arr2 = arr[1];
+        // arr1.innerHTML="传智教育 very good";
+        // arr2.innerHTML="逆刘成河 very good";
+
+        //更换图片
+        var img = document.getElementById("h1");
+        img.src="img/field.jpg";
+
+        //选中所有复选框
+        var input = document.getElementsByName("hobby");
+         for(let i=0;i<input.length;i++){
+            const inputs = input[i];
+            inputs.checked=true;
+         }
+        </script>
+</html>

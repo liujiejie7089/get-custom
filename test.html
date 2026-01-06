@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js_对象-BOM</title>
+   
+    <script>
+        function getAge(){
+            var now = new Date().getFullYear();
+            return now-this.birth;
+        }
+        var diaoyong = {
+            name : '在某一天',
+            brith: 2000,
+            age:getAge()
+        }
+    </script>
+</head>
+<body>
+
+    <div id="father">
+        <h1>我是h1</h1>
+        <span id = "span1">我是一个span</span>
+        <p class = "p">我是一个p</p>
+    </div>
+ 
+    <div id = "div2"></div>
+    <script>
+        var h1 = document.getElementsByTagName("h1");
+        var span1 = document.getElementById("span1");
+        var class1 = document.getElementsByclassName('p');
+        var father  = document.getElementById("father")
+        var childrens = father.children;
+
+        var div2 = doucument.getElementById('div2');
+    </script>
+</body>
+   
+</html>

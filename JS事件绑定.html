@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="load()">
+    <input type="button" id = "btn1" value = "事件1" onclick="on()">
+    <input type="button" id = "btn2" value = "事件2">
+</body>
+ <script>
+// onclick mouse单击
+// onblur(模糊)  元素失去焦点
+// onfocus 元素获得焦点
+// onload  某个页面或图像被 完成加载
+// onsubmmit 当表单提交时触发该事件
+// onkeydown 某个键被 按下
+// onmouseover mouse 移到某元素之上
+// onmouseout  mouse从某元素上移开 
+
+    function load(){
+        alert("我被加载了")
+    }
+
+    function on(){
+        alert("不要再点我了，痛痛")
+    }
+
+    document.getElementById('btn2').onclick = function(){//onclick——鼠标单击事件
+        alert("去点第一个按钮")
+    }
+</script>
+</html>

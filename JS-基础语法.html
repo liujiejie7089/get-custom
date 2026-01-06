@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js_引入 方式</title>
+
+</head>
+<body>
+    <script>
+        // var age = 20;
+        // var _age = "20";
+        // var $age = 20;
+        // alert(age== _age);//会进行类型转换，true 
+        // alert(age=== _age);//不会进行类型转换，false
+        // alert(age=== _age);//true
+       /*  
+        alert(parseInt("12"));//将字面值转换为String
+        alert(parseInt("12A34"));//转换最开头的12
+        alert(parseInt("SA12"));//如果不是数字 ，转换为NaN */
+
+        /*
+        number: 0 和NaN 都转换为false
+        String:只有""空字符串是false
+        Null和undefined均转换为false
+        */
+
+        //定义函数
+        function add(a,b){
+            return a+b;
+        }
+        //函数调用
+        var total = add(45,55);
+        alert(total);
+//------------------------------------------
+        var add1 = function(a ,b){
+            return a+b;
+        }
+        alert(add1(32,55));
+    </script>
+</body>
+</html>

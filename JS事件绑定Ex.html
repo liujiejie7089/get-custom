@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+
+    <img src="img/ty.png" height="400" width ="500" id="im"><br>
+    <input type="button" id = "btn1" value = "点亮" onclick="on()">
+    <input type="button" id = "btn2" value = "熄灭4">
+    <br>
+    <input type="text" id = "t1" value="I'm power man" onfocus="lower()" onblur="upper()">
+    <br>
+    <input type="checkbox" value="" class="box">电影
+    <input type="checkbox" value="" class="box">旅游
+    <input type="checkbox" value="" class="box">游戏
+    <br>
+    <input type="button" id = "btn3" value = "全选" >
+    <input type="button" id = "btn4" value = "反选">
+</body>
+ <script>
+// onclick mouse单击
+// onblur(模糊)  元素失去焦点
+// onfocus 元素获得焦点
+// onload  某个页面或图像被 完成加载
+// onsubmmit 当表单提交时触发该事件
+// onkeydown 某个键被 按下
+// onmouseover mouse 移到某元素之上
+// onmouseout  mouse从某元素上移开 
+
+
+    function on(){
+        var img = document.getElementById("im");
+        img.src = "img/field.jpg"
+        
+    }
+    document.getElementById('btn2').onclick = function(){
+        var img = document.getElementById("im");
+        img.src = "img/ty.png"
+    }
+
+    function lower(){
+        var txt = document.getElementById("t1");
+        txt.value = txt.value.toLowerCase();
+    }
+       function upper(){
+        var txt = document.getElementById("t1");
+        txt.value = txt.value.toUpperCase();
+    }
+    
+    document.getElementById('btn3').onclick = function(){//
+        var bo = document.getElementsByClassName("box")
+        for(let i =0;i<bo.length;i++){
+           bo[i].checked=true;
+        }
+
+    }
+
+    
+    document.getElementById("btn4").onclick = function(){
+        var bo = document.getElementsByClassName("box")
+        for(let i =0;i<bo.length;i++){
+            bo[i].checked=false;
+        }
+    }
+
+
+</script>
+</html>

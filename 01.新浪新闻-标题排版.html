@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工信息表</title>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #f1f8ff;
+        }
+        img {
+            border-radius: 50%;
+            border: 2px solid #eaeaea;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .male {
+            background-color: #d4f1f9;
+            color: #3498db;
+        }
+        .female {
+            background-color: #f9e3ff;
+            color: #9b59b6;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+        }
+        .error {
+            text-align: center;
+            padding: 20px;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <div class="container">
+            <h2>员工信息表</h2>
+            
+            <div v-if="loading" class="loading">
+                加载员工数据中...
+            </div>
+            
+            <div v-if="error" class="error">
+                数据加载失败: {{ error }}<br>
+                正在显示模拟数据...
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>编号</th>
+                        <th>姓名</th>
+                        <th>图像</th>
+                        <th>性别</th>
+                        <th>职位</th>
+                        <th>入职日期</th>
+                        <th>最后操作时间</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="(emp, index) in emps" :key="emp.id">
+                        <td>{{ index + 1 }}</td>
+                        <td>{{ emp.name }}</td>
+                        <td>
+                            <img :src="emp.image" width="60" height="60" alt="员工头像">
+                        </td>
+                        <td>
+                            <span class="status" :class="{'male': emp.gender === 1, 'female': emp.gender === 2}">
+                                {{ emp.gender === 1 ? '男' : '女' }}
+                            </span>
+                        </td>
+                        <td>{{ emp.job }}</td>
+                        <td>{{ emp.entrydate }}</td>
+                        <td>{{ emp.updatetime }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+<script>
+  new Vue({
+    el: "#app",
+    data: {
+        emps: [],
+        loading: true,
+        error: null
+    },
+    mounted() {
+        // 使用支持 CORS 的 API
+        axios.get("https://dummyjson.com/users?limit=10")
+          .then(response => {
+              this.loading = false;
+              // 将API数据转换为需要的格式
+              this.emps = response.data.users.map(user => ({
+                  id: user.id,
+                  name: user.firstName + ' ' + user.lastName,
+                  image: user.image,
+                  gender: user.gender === 'male' ? 1 : 2,
+                  job: user.company.title,
+                  entrydate: new Date(user.birthDate).toISOString().split('T')[0],
+                  updatetime: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString()
+              }));
+          })
+          .catch(error => {
+              console.error("获取数据失败:", error);
+              this.loading = false;
+              this.error = error.message;
+              
+              // 使用模拟数据
+              this.emps = this.generateMockData();
+          });
+    },
+    methods: {
+        generateMockData() {
+            const jobs = ['前端工程师', '后端工程师', 'UI设计师', '产品经理', '测试工程师', '运维工程师', '项目经理'];
+            const names = ['张三', '李四', '王芳', '赵明', '刘洋', '陈婷', '杨光', '周杰', '吴倩', '郑华'];
+            
+            return names.map((name, index) => ({
+                id: index + 1,
+                name: name,
+                image: `https://picsum.photos/id/${Math.floor(Math.random() * 100)}/100/100`,
+                gender: index % 3 === 0 ? 2 : 1, // 每3个有一个女性
+                job: jobs[Math.floor(Math.random() * jobs.length)],
+                entrydate: `${2020 + Math.floor(Math.random() * 3)}-${String(Math.floor(Math.random() * 12) + 1).padStart(2, '0')}-${String(Math.floor(Math.random() * 28) + 1).padStart(2, '0')}`,
+                updatetime: `${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`
+            }));
+        }
+    }
+  });
+</script>
+</html>*

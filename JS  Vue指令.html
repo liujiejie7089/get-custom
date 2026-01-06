@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/vue.js"></script>
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- v-bind -->
+        <a v-bind:href="url">链接1</a> <!-- 绑定到了vue的url ，url必须在data中声明-->
+        <a :href="url">链接1</a>
+
+        <!-- v-model -->
+        <input type="text" v-model="url"><!-- 与vue的url进行了双向绑定-->
+        <!-- v-on -->
+        <input type="button" value="快快点我1" v-on:click="handle()">
+        <input type="button" value="快快点我2" @click="handle()"><br>
+
+        v-if
+        <!-- 年龄：<input type="text" v-model="age">经判定，为： -->
+        <span v-if="age<=35">r年轻人,小于35</span>
+        <span v-else-if="age>35 && age<65">中年人,65-35</span>
+        <span v-else>老年人,大于65</span><br>
+
+        <!-- v-show -->
+        年龄：<input type="text" v-model="age">经判定，为：
+        <span v-show="age<=35">年轻人</span>
+        <span v-show="age>35 && age<65">中年人</span>
+        <span v-show="age>=65">老年人</span>
+
+        <!-- v-for -->
+        <div v-for="addr in addrs">{{addr}}</div>
+        <hr>
+        <div v-for="(addr,index) in addrs">{{index+1}}:{{addr}}</div>
+        <!-- index从0开始，{{这里面可以进行算术运算}} -->
+    </div>
+
+</body>
+<script>
+    /*     
+        v-bind 为html标签绑定属性值，如果 设置好href，css样式
+        v-model 在表单元素上创建双向数据绑定
+        v-on 为html标签绑定事件
+        v-if-else if -else 条件为true渲染
+        v-show 根据条件展示某元素，区别在于切换的是display属性的值,不成立display:none
+        v-for 列表渲染，遍历窗口的元素或者对象的属性 */
+    //定义vue对象
+    new Vue({
+        el: "#app",//vue接管区域
+        data: {
+            url: "https://www.baidu.com",
+            age: 20,
+            addrs: ['北京', '上海', '西安', '成都', '深圳']
+        },
+        methods: {
+            handle: function () {
+                alert("点我了好多了")
+            }
+        }
+    })
+
+</script>
+
+</html>

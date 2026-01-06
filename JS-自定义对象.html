@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js_引入 方式</title>
+   
+</head>
+<body>
+    <script>
+    //    var user = {
+    //         name:"tom",
+    //         age:10,
+    //         gender:'male',
+    //         // eat:function(){
+    //         //     alert("用膳~")
+    //         // }
+    //         eat(){
+    //             alert("用膳~")
+    //         }
+    //    }   
+    //    alert(user.name);
+    //    alert(user.eat()); 
+
+       //JSON对象
+       var jsonstr = '{"name":"Tom","age":18,"addr":["北京","上海","西安"]}';
+       //json字符串--js对象
+        var obj = JSON.parse(jsonstr);
+        alert(obj.name);
+
+        //js对象-json字符串
+        alert(JSON.stringify(obj));
+    </script>
+</body>
+</html>
